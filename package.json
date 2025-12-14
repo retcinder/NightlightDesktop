@@ -1,0 +1,30 @@
+{
+  "name": "nightlight",
+  "version": "1.0.0",
+  "description": "Share in your way",
+  "author": "iTenerai",
+  "main": "main.js",
+  "homepage": "https://night-light.cz",
+  "scripts": {
+    "app:dir": "electron-builder --dir",
+    "app:dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.itenerai.nightlight",
+    "productName": "Nightlight",
+    "linux": {
+      "target": ["deb"],
+      "category": "Network",
+      "icon": "build/icons",
+      "maintainer": "iTenerai"
+    },
+    "deb": {
+      "packageName": "nightlight",
+      "description": "Nightlight Desktop App"
+    }
+  }
+}
