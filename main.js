@@ -1,9 +1,7 @@
-const { app, BrowserWindow, screen, shell } = require('electron');
+const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
 
 function createWindow() {
-  const { width, height } = screen.getPrimaryDisplay().size;
-
   // This wasn't defined for me. Is that concerning?
   const isLinux = process.platform === "linux";
 
@@ -42,8 +40,7 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     x: 0,
     y: 0,
-    width,
-    height,
+    show: false,
     icon: path.join(__dirname, 'builds/icons/64x64.png'),
     backgroundColor: "#1c1622",
     frame: true,
@@ -52,6 +49,9 @@ function createWindow() {
       contextIsolation: true,
     }
   });
+
+  mainWindow.maximize();
+  mainWindow.show();
 
   mainWindow.removeMenu();
   mainWindow.loadURL('https://nightlightapp.net/home', {userAgent: "nightlightdesktop/1.0/linux"});
