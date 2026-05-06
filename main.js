@@ -50,6 +50,7 @@ function createWindow() {
     }
   });
 
+  // Immediately maximise, as opposed to hoping the primary display's size is suitable (on Linux, it's never suitable due to DE differences)
   mainWindow.maximize();
   mainWindow.show();
 
