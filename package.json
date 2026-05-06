@@ -4,10 +4,11 @@
   "description": "Share in your way",
   "author": "iTenerai",
   "main": "main.js",
-  "homepage": "https://night-light.cz",
+  "homepage": "https://nightlightapp.net",
   "scripts": {
     "app:dir": "electron-builder --dir",
-    "app:dist": "electron-builder"
+    "app:dist": "electron-builder",
+    "app:test": "electron main.js"
   },
   "devDependencies": {
     "electron": "^39.2.7",

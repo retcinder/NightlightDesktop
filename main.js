@@ -4,6 +4,41 @@ const path = require('path');
 function createWindow() {
   const { width, height } = screen.getPrimaryDisplay().size;
 
+  // This wasn't defined for me. Is that concerning?
+  const isLinux = process.platform === "linux";
+
+  // Loop through CLI arguments. Skip at least the first one, since thats the executable.
+  for (var argIterator = 1; argIterator < process.argv.length; argIterator++) {
+    var argStr = process.argv[argIterator];
+
+    if (argStr === "main.js")
+      continue;
+
+    // Executable (desktop) name overriding (WM_CLASS)
+    if (argStr.startsWith("--class")) {
+      var split = argStr.split("=", 2);
+
+      if (split && split.length > 1 && split[1] !== "") {
+        var newClassName = split[1];
+
+        app.setName(newClassName);
+
+        if (isLinux) {
+          app.setDesktopName(newClassName);
+        }
+      }
+    }
+  }
+
+  // Add default class name when invoking Nightlight via electron
+  if (app.getName() === "Electron") {
+    app.setName("Nightlight");
+
+    if (isLinux) {
+      app.setDesktopName("nightlight");
+    }
+  }
+
   const mainWindow = new BrowserWindow({
     x: 0,
     y: 0,
@@ -19,7 +54,7 @@ function createWindow() {
   });
 
   mainWindow.removeMenu();
-  mainWindow.loadURL('https://night-light.cz/home', {userAgent: "nightlightdesktop/1.0/linux"});
+  mainWindow.loadURL('https://nightlightapp.net/home', {userAgent: "nightlightdesktop/1.0/linux"});
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (isInternal(url)) {
@@ -32,7 +67,7 @@ function createWindow() {
 }
 
 function isInternal(url) {
-  return url.startsWith('https://night-light.cz');
+  return url.startsWith('https://nightlightapp.net/');
 }
 
 app.whenReady().then(createWindow);
