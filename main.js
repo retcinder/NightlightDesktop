@@ -55,7 +55,7 @@ function createWindow() {
   mainWindow.show();
 
   mainWindow.removeMenu();
-  mainWindow.loadURL('https://nightlightapp.net/home', {userAgent: "nightlightdesktop/1.0/linux"});
+  mainWindow.loadURL('https://night-light.cz/home', {userAgent: "nightlightdesktop/1.0/linux"});
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (isInternal(url)) {
@@ -68,7 +68,7 @@ function createWindow() {
 }
 
 function isInternal(url) {
-  return url.startsWith('https://nightlightapp.net/');
+  return url.startsWith('https://night-light.cz/');
 }
 
 app.whenReady().then(createWindow);
